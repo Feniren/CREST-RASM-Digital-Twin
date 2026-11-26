@@ -26,7 +26,8 @@ public sealed class NC_Plan
 /// program stop/end (M00/M01, M02/M30). Arcs take I/J (incremental from the start point) or
 /// R. Codes that are accepted but have no effect here (G43/G49, G54–G59, M08/M09) raise an
 /// Info notice; everything unsupported raises a Warning and produces no motion; geometry that
-/// cannot be honoured raises an Alarm.
+/// cannot be honoured raises an Alarm. An I/J arc that fails as incremental but fits as an
+/// absolute centre (Intelitek's sample convention) also gets a Warning naming the likely cause.
 /// </summary>
 public static class NC_Planner
 {
@@ -293,7 +294,11 @@ public static class NC_Planner
             radius = Vector2.Distance(centre, from);
             float r_end = Vector2.Distance(centre, end);
             if (Mathf.Abs(radius - r_end) > plan.Settings.Arc_Tolerance_Mm)
+            {
                 Alarm(plan, b, "arc radius mismatch: " + radius.ToString("0.###") + " at the start, " + r_end.ToString("0.###") + " at the end");
+                if (!s.Incremental && Fits_As_Absolute_Centre(new Vector2(i, j) * s.Unit, from, end))
+                    Warn(plan, b, "I/J fit as an absolute arc centre (CNCBase $ / EIA-274 mode, as in Intelitek's sample programs); this planner reads I/J as incremental (% Fanuc mode)");
+            }
         }
         else if (b.Try_Get('R', out float r))
         {
@@ -348,6 +353,16 @@ public static class NC_Planner
         Feed_Check(b, s, plan, m);
         plan.Moves.Add(m);
         s.Pos = to;
+    }
+
+    // Diagnostic only, never used for motion. Looser than Arc_Tolerance_Mm because Intelitek's
+    // samples round their centres (SUPERMAN_MET.NC is off by 0.0125 mm).
+    const float Absolute_Hint_Tolerance_Mm = 0.1f;
+
+    static bool Fits_As_Absolute_Centre(Vector2 centre, Vector2 from, Vector2 end)
+    {
+        float r = Vector2.Distance(centre, from);
+        return r > 1e-6f && Mathf.Abs(r - Vector2.Distance(centre, end)) <= Absolute_Hint_Tolerance_Mm;
     }
 
     static void Enter_Cycle(State s, Motion cycle)

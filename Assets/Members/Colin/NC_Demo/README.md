@@ -70,6 +70,10 @@ asset rather than constants. Every `NC_Plan` carries the settings it was planned
 - Accepted with an **Info** notice and no effect: G43/G49 (tool length comes from the tool
   definition), G54–G59 (the work origin is the only datum), M08/M09.
 - **Warning** and no motion: anything else, G18/G19, G41/G42, `$` absolute arc centres.
+- **Dialect hints** (Warning): an I/J arc that alarms as incremental but fits as an absolute
+  centre, which is how Intelitek's CNCBase samples are written. On the lathe, a bare G90/G91,
+  which is Intelitek's native lathe dialect where X is a radius. Covered by
+  `NC_Intelitek_Sample_Tests` against `SUPERMAN_MET.NC` and `PAWN_MET.NC`.
 - **Alarm** (planned, then the run retracts and homes): arc radius mismatch, impossible R arcs,
   a cycle whose Z is not below R, and at run time a soft limit (a `MoveBy` the drive clamped).
 

@@ -146,7 +146,16 @@ public static class NC_Lathe_Planner
             case 54: case 55: case 56: case 57: case 58: case 59: Info(plan, b, "G" + code + " work offset is ignored; the work origin is the stock face"); break;
             case 70: case 71: case 72: case 73: case 74: case 75: case 76:
                 Warn(plan, b, "G" + code + " turning cycles are not supported; program the passes with G00/G01"); break;
-            case 90: case 92: case 94:
+            case 90: case 91:
+                if (!Has_Axis(b))
+                {
+                    // A Fanuc G90 cycle always carries X/U and Z/W; a bare G90/G91 is a distance mode.
+                    Warn(plan, b, "G" + code + " with no axis words looks like Intelitek's CNCBase lathe dialect (G90/G91 distance mode, X a radius); this planner reads Fanuc: X is a diameter, so positions would plan at half the radius");
+                    break;
+                }
+                if (code == 91) { Warn(plan, b, "unsupported G91"); break; }
+                Warn(plan, b, "G90 single-pass cycles are not supported; program the passes with G00/G01"); break;
+            case 92: case 94:
                 Warn(plan, b, "G" + code + " single-pass cycles are not supported; program the passes with G00/G01"); break;
             case 96: s.Css = true; break;
             case 97: s.Css = false; break;
