@@ -6,14 +6,19 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class Quest_Step_Listener_Input : Quest_Step_Listener_Parent{
+	int CurrentInputCount;
+	float ElapsedInputHoldTime;
 	InputAction InputActionInstance;
 	Coroutine InputHoldOperation;
-	float ElapsedInputHoldTime;
+	Quest_Step_Input QuestStepInputData;
+	int RequiredInputCount;
 	float RequiredInputHoldTime;
 
+	public UnityEvent<int> CurrentInputCountChanged;
 	public UnityEvent<float> ElapsedInputHoldTimeChanged;
 
 	public Quest_Step_Listener_Input(){
+		CurrentInputCount = 0;
 		ElapsedInputHoldTime = 0.0f;
 		RequiredInputHoldTime = float.MaxValue;
 	}
@@ -35,6 +40,19 @@ public class Quest_Step_Listener_Input : Quest_Step_Listener_Parent{
 		base.OnEnable();
 
 		QuestStepComplete.AddListener(OnQuestStepComplete);
+	}
+
+	public override void SetQuestStepData(Quest_Step_Parent Data){
+		QuestStepInputData = (Data as Quest_Step_Input);
+
+		base.SetQuestStepData(QuestStepInputData);
+
+		InputActionInstance = QuestStepInputData.GetInputAction().action;
+		RequiredInputCount = QuestStepInputData.GetRequiredInputCount();
+		RequiredInputHoldTime = QuestStepInputData.GetRequiredInputHoldTime();
+
+		InputActionInstance.started += OnInputActionStarted;
+		InputActionInstance.canceled += OnInputActionCanceled;
 	}
 
 	void OnInputActionStarted(InputAction.CallbackContext Context){
@@ -60,8 +78,16 @@ public class Quest_Step_Listener_Input : Quest_Step_Listener_Parent{
 		}
 	}
 
+	public int GetCurrentInputCount(){
+		return CurrentInputCount;
+	}
+
 	public float GetElapsedInputHoldTime(){
 		return ElapsedInputHoldTime;
+	}
+
+	public int GetRequiredInputCount(){
+		return RequiredInputCount;
 	}
 
 	public float GetRequiredInputHoldTime(){
@@ -69,30 +95,35 @@ public class Quest_Step_Listener_Input : Quest_Step_Listener_Parent{
 	}
 
 	IEnumerator InputHold(){
-		while (true){
-			yield return new WaitForSeconds(0.1f);
+		double StartTime = Time.realtimeSinceStartupAsDouble;
+		double EndTime;
 
-			ElapsedInputHoldTime += 0.1f;
+		while (true){
+			EndTime = Time.realtimeSinceStartupAsDouble;
+
+			ElapsedInputHoldTime += (float)(EndTime - StartTime);
 
 			ElapsedInputHoldTimeChanged.Invoke(ElapsedInputHoldTime);
 
+			StartTime = EndTime;
+
 			if (ElapsedInputHoldTime >= RequiredInputHoldTime){
-				QuestStepComplete.Invoke();
-				QuestStepCompleted = true;
+				CurrentInputCount++;
+
+				CurrentInputCountChanged.Invoke(CurrentInputCount);
+
+				if (CurrentInputCount >= RequiredInputCount){
+					QuestStepComplete.Invoke();
+					QuestStepCompleted = true;
+				}
+				else{
+					ElapsedInputHoldTime = 0.0f;
+				}
 
 				yield break;
 			}
+
+			yield return null;
 		}
-	}
-
-	public void SetInputAction(InputActionReference InputActionReference){
-		InputActionInstance = InputActionReference.action;
-
-		InputActionInstance.started += OnInputActionStarted;
-		InputActionInstance.canceled += OnInputActionCanceled;
-	}
-
-	public void SetRequiredInputHoldTime(float HoldTime){
-		RequiredInputHoldTime = HoldTime;
 	}
 }

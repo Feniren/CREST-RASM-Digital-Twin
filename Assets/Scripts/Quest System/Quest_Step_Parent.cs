@@ -13,8 +13,12 @@ public class Quest_Step_Parent : ScriptableObject{
 	public virtual GameObject ExecuteQuestStep(){
 		GameObject Listener = Instantiate(QuestStepListener);
 
-		Listener.GetComponent<Quest_Step_Listener_Parent>().SetQuestStepText(QuestStepText);
+		Listener.GetComponent<Quest_Step_Listener_Parent>().SetQuestStepData(this);
 
 		return Listener;
+	}
+
+	public Text_Line GetQuestStepText(){
+		return QuestStepText;
 	}
 }

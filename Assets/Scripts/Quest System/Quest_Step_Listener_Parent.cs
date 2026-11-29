@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 public class Quest_Step_Listener_Parent : MonoBehaviour{
+	Quest_Step_Parent QuestStepData;
 	Text_Line QuestStepText;
 
 	public bool QuestStepCompleted;
@@ -21,7 +22,9 @@ public class Quest_Step_Listener_Parent : MonoBehaviour{
 		return QuestStepText;
 	}
 
-	public void SetQuestStepText(Text_Line Text){
-		QuestStepText = Text;
+	public virtual void SetQuestStepData(Quest_Step_Parent Data){
+		QuestStepData = Data;
+
+		QuestStepText = QuestStepData.GetQuestStepText();
 	}
 }
