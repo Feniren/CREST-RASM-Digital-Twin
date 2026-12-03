@@ -16,7 +16,9 @@ Shader "Custom/LaserReveal"
             "RenderPipeline" = "UniversalPipeline"
         }
 
-        Blend SrcAlpha OneMinusSrcAlpha
+        // Separate alpha blend adds engraving's alpha to render target's alpha
+        // for XR compositors/passthrough like how URP transparents do it
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         ZWrite Off
         Cull Back
 
@@ -30,16 +32,20 @@ Shader "Custom/LaserReveal"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
+            // Stereo macros (UNITY_*_STEREO / INSTANCE_ID): required for PC Single Pass
+            // Instanced, or the overlay renders to the left eye only.
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
             {
                 float4 positionHCS : SV_POSITION;
                 float2 uv          : TEXCOORD0;
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             TEXTURE2D(_EngraveTex);  SAMPLER(sampler_EngraveTex);
@@ -53,6 +59,8 @@ Shader "Custom/LaserReveal"
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
+                UNITY_SETUP_INSTANCE_ID(IN);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(OUT);
                 OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
                 OUT.uv          = TRANSFORM_TEX(IN.uv, _EngraveTex);
                 return OUT;
@@ -60,6 +68,7 @@ Shader "Custom/LaserReveal"
 
             half4 frag(Varyings IN) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(IN);
                 half engraveAlpha = SAMPLE_TEXTURE2D(_EngraveTex,  sampler_EngraveTex, IN.uv).a;
                 half revealAmount = SAMPLE_TEXTURE2D(_RevealMask,  sampler_RevealMask, IN.uv).r;
                 half alpha = engraveAlpha * revealAmount;
