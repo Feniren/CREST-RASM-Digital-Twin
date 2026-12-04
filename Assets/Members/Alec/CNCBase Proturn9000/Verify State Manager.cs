@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 using UnityEngine.Video;
 
 public class VerifyStateManager : MonoBehaviour
@@ -25,8 +26,9 @@ public class VerifyStateManager : MonoBehaviour
     [SerializeField] private List<GameObject> startButtons;
     [SerializeField] private List<GameObject> stopButtons;
     [SerializeField] private List<GameObject> pauseButtons;
+    [SerializeField] private GameObject continueAlert;
     [Header("Redraw UI")]
-    [SerializeField] private List<GameObject> redrawWindowButtons;
+    [SerializeField] private List<GameObject> redrawMenu;
    
     
     // [SerializeField] private VideoPlayer rePlayer;
@@ -34,20 +36,130 @@ public class VerifyStateManager : MonoBehaviour
     void Start()
     {
         redrawFlag = false;
-        // go through all start buttons and ensure they're active
+        // go through all start buttons and ensure they're active, however, 
+        // the starting base frame should already have everything active as is
+        ToggleGroupState(baseButtons, true);
+        
     }
 
-    public void StartSequence() // called by verify button ONLY
+    public void StartVerify() // called by top bar verify button ONLY
     {
-        //verify prgm alert becomes active
-        //button attached will call verify() on click()
+        print("start verify");
+        //verify prgm alert becomes active, this is the first part of the start seq for verification
+        //verify alert buttons active, top bar verify button inactive (aka base buttons)
+        ToggleGroupState(verifyAlert, true);
+        ToggleGroupState(baseButtons, false);
+
     }
 
-    public void VerifyStartButton()
+    public void VerifyConfirm() // called by verify alert
     {
-        StartCoroutine(StartVerify());
+        // 2nd part of the start sequence, this is the part that actually starts the whole verification after confirmation
+        print("verify confirm");
+        ToggleGroupState(verifyAlert, false);
+        TogglePlayerButtons(true);
     }
-    IEnumerator StartVerify()
+
+    public void Verify() // called by start buttons
+    {
+        // verification state itself, ienum here to play through video
+        // all start buttons are deactivated
+        // verifyPlayer.Play();
+        print("verify");
+        ToggleGroupState(startButtons, false);
+        // timer for like 15 secs then VerifyFinish() for testing, change to actual verify video later
+        StartCoroutine(Sleep());
+        redrawFlag = true;
+    }
+
+    public void VerifyCancel() // called by stop buttons
+    {
+        // stopping, triggered by stop buttons, can occur before actual verifcation is started after confirmation
+        // start + pause + stop buttons deactivated, op req alert active
+        // note: redundancy for start since verify can be stopped before starting + actual 
+        // deactivation of button seq is out of sync so some buttons shouldn't actually be, but for simplicity sakes
+        print("verify cancel");
+        TogglePlayerButtons(false);
+        ToggleGroupState(requestStopAlert, true);
+        
+    }
+
+    public void VerifyPause() // called by pause buttons
+    {
+        // pausing in middle of verifcation
+        // start buttons reactivate, pause buttons deactivate
+        print("verify pause");
+        ToggleGroupState(startButtons, true);
+        ToggleGroupState(pauseButtons, false);
+
+    }
+
+    public void VerifyFinish() // called by Verify(), this NEEDS a normal finish of the verify
+    {
+        // normal stop, verification has reached its end
+        // turn off all start, pause, stop buttons, normal stop alert activated
+        print("verify finish");
+        TogglePlayerButtons(false);
+        ToggleGroupState(normalStopAlert, true);
+    }
+
+    public void ExitVerify() // called by both normal stop confirm and op req stop confirm
+    {
+        // follows either normal or operator request stop alert confirmations
+        // cycles through both alert options to deactivate, reactivate base buttons
+        print("exit verify");
+        ToggleGroupState(normalStopAlert, false);
+        ToggleGroupState(requestStopAlert, false);
+        ToggleGroupState(baseButtons, true);
+
+    }
+
+    public void RedrawEnabled() // called by normal stop confirm button
+    {
+        print("redraw enable");
+        ToggleGroupState(redrawMenu, true);
+    }
+
+    public void Redraw()  // redraw button
+    {
+        print("redraw");
+        if(redrawFlag) { // look into this boolean and if its necessary post button toggling due to states
+            verifyPlayer.time = 0f;
+            verifyPlayer.Play();
+        }
+    }
+
+    public void StopRedraw() // stop redraw button, different from the typical stop button
+    {
+        print("redraw stop");
+    }
+
+    public void Reset() // reset button
+    {
+        print("reset");
+        ToggleGroupState(redrawMenu, false);
+        // stop video
+        verifyPlayer.time = 0f;
+        // scriptPlayer.time = 0f;
+        redrawFlag = false;
+    } 
+
+    private void TogglePlayerButtons(bool state)
+    {
+        ToggleGroupState(pauseButtons, state);
+        ToggleGroupState(stopButtons, state);
+        ToggleGroupState(startButtons, state);
+    }
+
+    private void ToggleGroupState(List<GameObject> group, bool state)
+    {
+        foreach(GameObject obj in group)
+        {
+            obj.SetActive(state);
+        }
+    }
+    
+    IEnumerator aaa()
     {
         // prepare
         // the verification start up steps, ignored till assets are made
@@ -59,42 +171,9 @@ public class VerifyStateManager : MonoBehaviour
         // set all start verify sim buttons active
     }
 
-    public void Verify() // to be called by start verify sim buttons
+    IEnumerator Sleep()
     {
-        verifyPlayer.Play();
-        redrawFlag = true;
+        yield return new WaitForSeconds(20f);
+        VerifyFinish();
     }
-
-    public void VerifyCancel()
-    {
-        
-    }
-
-    public void VerifyPause()
-    {
-        
-    }
-
-    public void Redraw()
-    {
-        if(redrawFlag) {
-            verifyPlayer.time = 0f;
-            verifyPlayer.Play();
-        }
-    }
-
-    public void StopRedraw()
-    {
-        if(redrawFlag) {
-            verifyPlayer.Pause();
-        }
-    }
-
-    public void Reset()
-    {
-        // stop video
-        verifyPlayer.time = 0f;
-        // scriptPlayer.time = 0f;
-        redrawFlag = false;
-    } 
 }
