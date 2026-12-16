@@ -758,6 +758,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 16760987}
+  - component: {fileID: 16760988}
   m_Layer: 0
   m_Name: Jog State Manager
   m_TagString: Untagged
@@ -780,6 +781,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1372913187}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &16760988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16760986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9dacf4619a70de42a1fdcb3a13ad182, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JogControlManager
+  toolCarriage: {fileID: 1808535061}
 --- !u!1 &18783218
 GameObject:
   m_ObjectHideFlags: 0
@@ -5537,7 +5551,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 194526316}
-  - component: {fileID: 194526317}
   m_Layer: 0
   m_Name: Jog Control
   m_TagString: Untagged
@@ -5567,19 +5580,6 @@ RectTransform:
   m_AnchoredPosition: {x: 1.7352997, y: 0.7327014}
   m_SizeDelta: {x: 0.043819904, y: 0.04479003}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &194526317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 194526315}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9dacf4619a70de42a1fdcb3a13ad182, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JogControlManager
-  toolCarriage: {fileID: 1808535061}
 --- !u!1 &196285277
 GameObject:
   m_ObjectHideFlags: 0
@@ -5842,7 +5842,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 194526317}
+      - m_Target: {fileID: 16760988}
         m_TargetAssemblyTypeName: JogControlManager, Assembly-CSharp
         m_MethodName: ChangeStepSize
         m_Mode: 5
@@ -9673,7 +9673,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 194526317}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: JogControlManager, Assembly-CSharp
         m_MethodName: ChangeSpeed
         m_Mode: 3
@@ -16806,8 +16806,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58bdab7d49fb7ff4ead5e0ca87e34588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JogHold
-  controlManager: {fileID: 194526317}
-  jogHighlight: {fileID: 0}
+  controlManager: {fileID: 16760988}
 --- !u!1 &606678463
 GameObject:
   m_ObjectHideFlags: 0
@@ -19916,7 +19915,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 194526317}
+      - m_Target: {fileID: 16760988}
         m_TargetAssemblyTypeName: JogControlManager, Assembly-CSharp
         m_MethodName: ChangeStepSize
         m_Mode: 5
@@ -20498,7 +20497,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 194526317}
+      - m_Target: {fileID: 16760988}
         m_TargetAssemblyTypeName: JogControlManager, Assembly-CSharp
         m_MethodName: ChangeStepSize
         m_Mode: 5
@@ -20636,17 +20635,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 715420905}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -5.21}
+  m_LocalRotation: {x: 0.18523784, y: 0, z: 0, w: 0.98269373}
+  m_LocalPosition: {x: 0, y: 0, z: -6.21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1383256853}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 21.35, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.7, y: 4.13}
+  m_AnchoredPosition: {x: 0.67, y: 4.58}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &715420909
@@ -25886,8 +25885,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58bdab7d49fb7ff4ead5e0ca87e34588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JogHold
-  controlManager: {fileID: 194526317}
-  jogHighlight: {fileID: 0}
+  controlManager: {fileID: 16760988}
 --- !u!1 &853663049
 GameObject:
   m_ObjectHideFlags: 0
@@ -31064,7 +31062,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 194526317}
+      - m_Target: {fileID: 16760988}
         m_TargetAssemblyTypeName: JogControlManager, Assembly-CSharp
         m_MethodName: ChangeStepSize
         m_Mode: 5
@@ -32687,8 +32685,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58bdab7d49fb7ff4ead5e0ca87e34588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JogHold
-  controlManager: {fileID: 194526317}
-  jogHighlight: {fileID: 0}
+  controlManager: {fileID: 16760988}
 --- !u!1 &1070867508
 GameObject:
   m_ObjectHideFlags: 0
@@ -43572,7 +43569,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 194526317}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: JogControlManager, Assembly-CSharp
         m_MethodName: ChangeSpeed
         m_Mode: 3
@@ -48345,8 +48342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58bdab7d49fb7ff4ead5e0ca87e34588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JogHold
-  controlManager: {fileID: 194526317}
-  jogHighlight: {fileID: 0}
+  controlManager: {fileID: 16760988}
 --- !u!1 &1499468581
 GameObject:
   m_ObjectHideFlags: 0
@@ -57424,7 +57420,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1808535063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60381,7 +60377,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 194526317}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: JogControlManager, Assembly-CSharp
         m_MethodName: ChangeSpeed
         m_Mode: 3

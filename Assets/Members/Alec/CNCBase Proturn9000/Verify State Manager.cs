@@ -90,7 +90,6 @@ public class VerifyStateManager : MonoBehaviour
         // start buttons reactivate, pause buttons deactivate
         print("verify pause");
         ToggleGroupState(startButtons, true);
-        ToggleGroupState(pauseButtons, false);
 
     }
 
@@ -171,9 +170,18 @@ public class VerifyStateManager : MonoBehaviour
         // set all start verify sim buttons active
     }
 
-    IEnumerator Sleep()
+    /* 
+        this coroutine will very likely be swapped out to the above actual video player co-routine.
+        behavior surrounding the video player will be different from WaitForSeconds(20f) most likely,
+        just some form of waiting until the video player itself is finished
+        
+        the major concern is how to interact with the video player and the pausing of it mid way through, 
+        it could be a while w/ a boolean watching for video end but that means a forever while loop. bad 
+        for resource usage.
+    */
+    IEnumerator Sleep() 
     {
-        yield return new WaitForSeconds(20f);
+        yield return new WaitForSeconds(20f); 
         VerifyFinish();
     }
 }
