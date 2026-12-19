@@ -86,14 +86,14 @@ public class Widget_Input_Tutorial : Widget_Parent{
 				ProgressBar.SetActive(true);
 
 				if (QuestStepInput.GetRequiredInputHoldTime() != 0.0f){
-					ProgressBar.Slider.value = QuestStepInput.GetElapsedInputHoldTime();
 					ProgressBar.Slider.minValue = 0.0f;
 					ProgressBar.Slider.maxValue = QuestStepInput.GetRequiredInputHoldTime();
+					ProgressBar.Slider.value = QuestStepInput.GetElapsedInputHoldTime();
 				}
 				else{
-					ProgressBar.Slider.value = QuestStepInput.GetCurrentInputCount();
 					ProgressBar.Slider.minValue = 0.0f;
 					ProgressBar.Slider.maxValue = QuestStepInput.GetRequiredInputCount();
+					ProgressBar.Slider.value = QuestStepInput.GetCurrentInputCount();
 				}
 
 				if (QuestInstance.GetQuestStep() == QuestInstance.GetActiveStep()){

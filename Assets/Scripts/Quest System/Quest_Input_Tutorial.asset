@@ -19,4 +19,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6fdbd5c0eaa78d0458bc1ad44c85d2f9, type: 2}
   - {fileID: 11400000, guid: 85cd99aa1bb1fe04aa2f364e149a8f51, type: 2}
   - {fileID: 11400000, guid: 69c9770150758a54699501333ee5879f, type: 2}
+  - {fileID: 11400000, guid: feefb1a6cd2c15545939696242c263e0, type: 2}
+  - {fileID: 11400000, guid: 67820dc00e474784faa619d7a86666c8, type: 2}
+  - {fileID: 11400000, guid: 8283ec156c41bb043962dcefba96840e, type: 2}
   QuestText: {fileID: 11400000, guid: 86c9cb5877b1e224a84ade68a199bd79, type: 2}

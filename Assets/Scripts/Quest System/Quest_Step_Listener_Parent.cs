@@ -5,10 +5,14 @@ public class Quest_Step_Listener_Parent : MonoBehaviour{
 	Quest_Step_Parent QuestStepData;
 	Text_Line QuestStepText;
 
+	[ReadOnly]
+	public string Name;
+
 	public bool QuestStepCompleted;
 	public UnityEvent QuestStepComplete;
 
 	public Quest_Step_Listener_Parent(){
+		Name = "";
 		QuestStepCompleted = false;
 	}
 

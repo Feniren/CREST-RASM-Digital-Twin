@@ -48,3 +48,58 @@ MonoBehaviour:
 
       Jump
       using Spacebar or A to progress to the next step'
+  - LockProgress: 1
+    QuestStepIndex: 3
+    Speaker: 
+    Text: 'Toggle Bag is performed using B in Desktop Mode, or B in VR Mode
+
+
+      Toggle
+      Bag using B to progress to the next step'
+  - LockProgress: 1
+    QuestStepIndex: 4
+    Speaker: 
+    Text: 'Reset Position is performed using X in Desktop Mode, or X in VR Mode
+
+
+      Reset
+      Position using X to progress to the next step'
+  - LockProgress: 1
+    QuestStepIndex: 5
+    Speaker: 
+    Text: 'System Menu is performed using Escape in Desktop Mode, or Y in VR Mode
+
+
+      Open
+      the System Menu using Escape or Y to progress to the next step'
+  - LockProgress: 0
+    QuestStepIndex: -1
+    Speaker: 
+    Text: Interact is performed using E in Desktop Mode, or Trigger in VR Mode
+  - LockProgress: 0
+    QuestStepIndex: -1
+    Speaker: 
+    Text: 'Grab is performed using F in Desktop Mode, or Grip in VR Mode
+
+
+      Grab
+      functions differently between Desktop Mode and VR Mode. In Desktop Mode, Grab
+      allows for limited interactability for objects. In VR Mode, Grab manipulates
+      physics objects and activates special functionality for other objects'
+  - LockProgress: 0
+    QuestStepIndex: -1
+    Speaker: 
+    Text: 'Equip Item is performed using Y in Desktop Mode
+
+
+      Equip Item is
+      unique to Desktop Mode. In VR Mode, items are equipped by reaching into the
+      bag'
+  - LockProgress: 0
+    QuestStepIndex: -1
+    Speaker: 
+    Text: 'The Input Tutorial is complete
+
+
+      Controls can be reviewed at any
+      time from the Controls Panel of the System Menu'

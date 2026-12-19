@@ -20,6 +20,7 @@ public class Quest_Step_Listener_Input : Quest_Step_Listener_Parent{
 	public Quest_Step_Listener_Input(){
 		CurrentInputCount = 0;
 		ElapsedInputHoldTime = 0.0f;
+		Name = "Quest Step Listener Input";
 		RequiredInputHoldTime = float.MaxValue;
 	}
 
