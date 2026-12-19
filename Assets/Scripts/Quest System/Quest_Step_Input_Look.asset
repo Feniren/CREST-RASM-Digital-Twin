@@ -15,4 +15,5 @@ MonoBehaviour:
   QuestStepListener: {fileID: 7428845710901214933, guid: 8d0c8ee662edd674c893215079e192e9, type: 3}
   QuestStepText: {fileID: 0}
   InputAction: {fileID: -4640744893919245804, guid: abfe1f1ae9ca54b4792025fe9f90fc39, type: 3}
-  RequiredInputHoldTime: 2
+  RequiredInputCount: 100
+  RequiredInputHoldTime: 0

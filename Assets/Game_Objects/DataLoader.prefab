@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1668557054593913602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.11182, y: 0.12399, z: -1.10573}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46,4 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Data_Loader
   FileName: savegame.game
   ItemLibrary: {fileID: 11400000, guid: b0040105f104e8041b5ee833181574e9, type: 2}
+  QuestLibrary: {fileID: 11400000, guid: 76a4d9d675870f641947f96a1d1354c2, type: 2}
   WidgetLibrary: {fileID: 11400000, guid: 6d2a347bd9b25484f92cb797e9b8bb9a, type: 2}
+  XRManager: {fileID: 0}

@@ -7,15 +7,26 @@ public class Quest_Step_Input : Quest_Step_Parent{
 	InputActionReference InputAction;
 
 	[SerializeField]
+	int RequiredInputCount;
+
+	[SerializeField]
 	float RequiredInputHoldTime;
 
-	public override GameObject ExecuteQuestStep(){
-		GameObject QuestStepListenerInput = base.ExecuteQuestStep();
-		Quest_Step_Listener_Input InputListener = QuestStepListenerInput.GetComponent<Quest_Step_Listener_Input>();
+	protected override void OnEnable(){
+		base.OnEnable();
 
-		InputListener.SetRequiredInputHoldTime(RequiredInputHoldTime);
-		InputListener.SetInputAction(InputAction);
+		Name = "Quest Step Listener Input";
+	}
 
-		return QuestStepListenerInput;
+	public InputActionReference GetInputAction(){
+		return InputAction;
+	}
+
+	public int GetRequiredInputCount(){
+		return RequiredInputCount;
+	}
+
+	public float GetRequiredInputHoldTime(){
+		return RequiredInputHoldTime;
 	}
 }

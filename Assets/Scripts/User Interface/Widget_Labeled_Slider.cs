@@ -44,6 +44,6 @@ public class Widget_Labeled_Slider : Widget_Parent{
 
 		Slider.interactable = Interactable;
 
-		GetComponent<Slider_Drag_Handler>().enabled = Interactable;
+		Slider.GetComponent<Slider_Drag_Handler>().enabled = Interactable;
 	}
 }
