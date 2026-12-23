@@ -43,6 +43,11 @@ public class ASRS_Gripper_Controller : MonoBehaviour
     [Tooltip("ASRSArmController.MoveSpeed is temporarily set to this for the whole carry sequence (grab, carry, release, return home), then restored to whatever it was before — so this demo plays out slower/more deliberately without affecting jog, Search Home, or Go-to-slot speed elsewhere.")]
     [SerializeField] private float carrySpeed = 0.15f;
 
+    // Used by ASRS_ConveyorLink to keep this gripper on the ASRS's belt.
+    public Item_ASRS Rack => rack;
+    public Item_Conveyor_Belt ConveyorBelt { get => conveyorBelt; set => conveyorBelt = value; }
+    public Item_RFID_Sensor_ASRS RfidSensor { get => rfidSensor; set => rfidSensor = value; }
+
     public bool IsBusy { get; private set; }
 
     // Why the last ManualPickAndPlace call was refused (empty when it was

@@ -4,7 +4,12 @@ using UnityEngine;
 
 public class Item_ASRS : Item_CNC_Machine
 {
+    [Tooltip("The belt this ASRS is linked to. Setting it here also links the ASRS's gripper and RFID sensor to the same belt (ASRS_ConveyorLink).")]
     public Item_Conveyor_Belt conveyor;
+
+    // The belt last shared with the parts, so clearing 'conveyor' in the
+    // Inspector unlinks them too (instead of re-adopting their belt).
+    [NonSerialized] private Item_Conveyor_Belt sharedConveyor;
 
     [Tooltip("Default/fallback material prefab. Used for any row with no entry in MaterialList (or once MaterialList runs out).")]
     public GameObject EpoxyBlockPrefab;
@@ -44,6 +49,50 @@ public class Item_ASRS : Item_CNC_Machine
         Pickup = false;
         Quantity = 1;
     }
+
+    // Links this ASRS (and its gripper and RFID sensor) to 'belt' at runtime.
+    public void LinkConveyor(Item_Conveyor_Belt belt)
+    {
+        if (belt == null)
+            ASRS_ConveyorLink.Unlink(this, conveyor, false);
+        conveyor = belt;
+        ASRS_ConveyorLink.Share(this, false);
+        sharedConveyor = conveyor;
+    }
+
+    // Runs before every Start(), so the gripper and sensor already have the
+    // belt by the time anything uses it. The scene normally has the links
+    // saved already (OnValidate); this covers ASRSs spawned at runtime.
+    private void Awake()
+    {
+        ASRS_ConveyorLink.Share(this, false);
+        sharedConveyor = conveyor;
+    }
+
+#if UNITY_EDITOR
+    // Runs when the conveyor field is changed in the Inspector and when the
+    // scene opens, so the links are saved into the scene. Deferred because
+    // Unity doesn't allow changing other objects inside OnValidate.
+    private void OnValidate()
+    {
+        UnityEditor.EditorApplication.delayCall += SyncConveyorInEditor;
+    }
+
+    private void SyncConveyorInEditor()
+    {
+        if (this == null || UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+        if (!gameObject.scene.IsValid() || UnityEditor.PrefabUtility.IsPartOfPrefabAsset(this))
+            return;
+
+        if (conveyor == null && sharedConveyor != null)
+            ASRS_ConveyorLink.Unlink(this, sharedConveyor, true);
+        else
+            ASRS_ConveyorLink.Share(this, true);
+
+        sharedConveyor = conveyor;
+    }
+#endif
 
     public override void Start()
     {
