@@ -1,6 +1,7 @@
 using UnityEngine;
 
 public class Item_Lathe : Item_CNC_Machine{
+
 	public Item_Lathe(){
 		Name = "Lathe";
 		Pickup = false;

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Quest_Library
   Quests:
   - {fileID: 7428845710901214933, guid: 8d0c8ee662edd674c893215079e192e9, type: 3}
+  - {fileID: 5233795971921785341, guid: 40463116fdbd66f4d989d331ef6b58bd, type: 3}

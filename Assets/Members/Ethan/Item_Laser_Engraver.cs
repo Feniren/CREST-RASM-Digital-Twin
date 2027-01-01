@@ -1,6 +1,7 @@
 using UnityEngine;
 
 public class Item_Laser_Engraver : Item_CNC_Machine{
+
 	public Item_Laser_Engraver(){
 		Name = "Laser Engraver";
 		Pickup = false;
