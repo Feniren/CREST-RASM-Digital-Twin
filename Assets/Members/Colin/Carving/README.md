@@ -6,6 +6,9 @@ carve with. The design research is in `docs/Stations/01_Material_Transformation_
 stacked-slice marching-squares approach here was chosen over that document's Z-map recommendation
 so the two could be compared.
 
+The demo scenes are left out of `main` for now. To bring them back:
+`git checkout 61401f1 -- "Assets/Members/Colin/Carving/Scenes" "Assets/Members/Colin/Carving/Scenes.meta"` (a commit on the `Colin-Lathe-NC` branch).
+
 ## Layout
 
 | Folder | Assembly | Contents |

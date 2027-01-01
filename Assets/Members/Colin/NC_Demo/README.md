@@ -6,6 +6,9 @@ is then set down on an output table under its category. The interpreter is the p
 Twin's mill station reuses; the job loop is the shape that station will take. Design notes:
 `docs/VR_Modules/06_CNCBase_Mockup/05_NC_Interpretation.md`.
 
+The demo scenes are left out of `main` for now. To bring them back:
+`git checkout 61401f1 -- "Assets/Members/Colin/NC_Demo/Scenes" "Assets/Members/Colin/NC_Demo/Scenes.meta"` (a commit on the `Colin-Lathe-NC` branch).
+
 ## Layout
 
 | Folder | Assembly | Contents |
