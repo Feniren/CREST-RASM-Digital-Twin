@@ -1905,6 +1905,7 @@ MonoBehaviour:
   FileName: training_data.json
   ItemLibrary: {fileID: 0}
   WidgetLibrary: {fileID: 0}
+  XRManager: {fileID: 0}
 --- !u!4 &844603403
 Transform:
   m_ObjectHideFlags: 0
@@ -2358,6 +2359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68307417c7eec2f438e6c87204f6dfbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawn_Point
+  PlayerPrefab: {fileID: 0}
   SpawnRadius: 0
 --- !u!4 &1075406354
 Transform:
@@ -2961,6 +2963,7 @@ MonoBehaviour:
     StatusText: {fileID: 427882336}
   - Modules:
     - {fileID: 11400000, guid: bb4c85e85b408924382212b840b9f0b3, type: 2}
+    - {fileID: 11400000, guid: a09e41dd58770e041955697d63bec619, type: 2}
     ButtonContainer: {fileID: 50937615}
     StatusText: {fileID: 322587514}
   ModuleButtonPrefab: {fileID: 7714051765398674250, guid: 97061bac64fcf9e4c9ec5a589bf70a3d, type: 3}

@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f5dbe0edd9519d4d9965971555fd51f, type: 3}
+  m_Name: L2_Startup_Text
+  m_EditorClassIdentifier: Assembly-CSharp::Text_Line
+  TextLineManager: {fileID: 1501940450910600734, guid: addfcd6b9ca8b934e82ce819728ab0a7, type: 3}
+  TextLines:
+  - LockProgress: 0
+    QuestStepIndex: -1
+    Speaker: 
+    Text: 'Module 2: System Startup.
+
+
+      This cell has two stations: the robot
+      arm (Motoman GP8), run from SCORBASE, and the ProTurn 9000 lathe, run from
+      CNCBase.
+
+
+      Startup has three phases: power every system, launch both
+      control programs, then bring each machine active, home it, and verify it.'
+  - LockProgress: 1
+    QuestStepIndex: 0
+    Speaker: 
+    Text: 'Phase 1: Power.
+
+
+      Press the power button on the arm-station PC.
+      Each station has its own dedicated PC.'
+  - LockProgress: 1
+    QuestStepIndex: 1
+    Speaker: 
+    Text: Switch on the robot controller. The controller drives the arm; SCORBASE
+      talks to it.
+  - LockProgress: 1
+    QuestStepIndex: 2
+    Speaker: 
+    Text: Press the power button on the lathe-station PC.
+  - LockProgress: 1
+    QuestStepIndex: 3
+    Speaker: 
+    Text: 'Turn on the lathe''s main power switch, on the right side of the machine.
+
+
+      Every
+      system is now powered.'
+  - LockProgress: 1
+    QuestStepIndex: 4
+    Speaker: 
+    Text: 'Phase 2: Software.
+
+
+      Launch SCORBASE on the arm PC.'
+  - LockProgress: 1
+    QuestStepIndex: 5
+    Speaker: 
+    Text: Launch CNCBase on the lathe PC. Both control programs are now running.
+  - LockProgress: 1
+    QuestStepIndex: 6
+    Speaker: 
+    Text: 'Phase 3: Arm first.
+
+
+      In SCORBASE, press Control On. Active means
+      the software drives the real controller; offline is simulation only.'
+  - LockProgress: 1
+    QuestStepIndex: 7
+    Speaker: 
+    Text: 'Press Search Home: All Axes. Each axis drives to its home switch in turn.
+      Positions mean nothing until homing finishes.'
+  - LockProgress: 1
+    QuestStepIndex: 8
+    Speaker: 
+    Text: Set the mode to Standalone. The station runs under its own software; CIM-managed
+      (OpenMES) control comes in a later module.
+  - LockProgress: 1
+    QuestStepIndex: 9
+    Speaker: 
+    Text: 'Verify the arm: press Test Move (A1) to jog one axis and back.'
+  - LockProgress: 1
+    QuestStepIndex: 10
+    Speaker: 
+    Text: Now the lathe. In CNCBase, connect as Active, not Simulation. Simulation
+      never moves the machine.
+  - LockProgress: 1
+    QuestStepIndex: 11
+    Speaker: 
+    Text: 'Home the lathe: Machine Home drives X and Z to the reference point. All
+      positioning is measured from it.'
+  - LockProgress: 1
+    QuestStepIndex: 12
+    Speaker: 
+    Text: Select start_fms.nc and run it. The lathe enters a wait-loop for cell commands
+      (local control).
+  - LockProgress: 1
+    QuestStepIndex: 13
+    Speaker: 
+    Text: 'Verify the lathe: confirm the status shows Running: start_fms.nc.'
+  - LockProgress: 0
+    QuestStepIndex: -1
+    Speaker: 
+    Text: 'All systems active.
+
+
+      The order: power everything, launch SCORBASE
+      and CNCBase, bring the arm active, homed, standalone and verified, then bring
+      the lathe active, homed and running start_fms.nc.
+
+
+      The arm is homed
+      first so it is in a known position before any machine operation.'

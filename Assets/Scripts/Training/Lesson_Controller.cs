@@ -31,6 +31,7 @@ public class Lesson_Controller : MonoBehaviour, Save_Data_Interface{
     private readonly List<Lesson_Definition> availableModules = new List<Lesson_Definition>();
     private Lesson_Definition activeDefinition;
     private Lesson_Sequencer activeSequencer;
+    private Quest_Startup_Runner activeQuestRunner;
     private float moduleStartTime;
 
     private void Awake(){
@@ -68,6 +69,8 @@ public class Lesson_Controller : MonoBehaviour, Save_Data_Interface{
     public void Restart_Phase(){
         if (activeSequencer != null)
             activeSequencer.Begin(activeDefinition, Current_Mode);
+        else if (activeQuestRunner != null)
+            activeQuestRunner.Begin(Current_Mode);
     }
 
     public void LoadData(Save_Data SaveData){
@@ -96,7 +99,10 @@ public class Lesson_Controller : MonoBehaviour, Save_Data_Interface{
         }
 
         if (activeSequencer == null){
-            Debug.LogError($"Lesson_Controller: no Lesson_Sequencer found in scene '{scene.name}'");
+            if (TryStartQuestModule(scene))
+                return;
+
+            Debug.LogError($"Lesson_Controller: no Lesson_Sequencer or Quest_Startup_Runner found in scene '{scene.name}'");
             return;
         }
 
@@ -115,12 +121,69 @@ public class Lesson_Controller : MonoBehaviour, Save_Data_Interface{
         activeSequencer.Begin(activeDefinition, Lesson_Mode.Guided);
     }
 
+    // Quest-driven modules (Lathe M2) have a Quest_Startup_Runner instead of a
+    // Lesson_Sequencer: guided run, then a practice run of the same quest scored
+    // on steps done right first time.
+    private bool TryStartQuestModule(Scene scene){
+        foreach (GameObject root in scene.GetRootGameObjects()){
+            activeQuestRunner = root.GetComponentInChildren<Quest_Startup_Runner>(true);
+
+            if (activeQuestRunner != null)
+                break;
+        }
+
+        if (activeQuestRunner == null)
+            return false;
+
+        activeQuestRunner.Step_Changed += OnQuestStepChanged;
+        activeQuestRunner.Quest_Completed += OnQuestCompleted;
+        activeQuestRunner.ReturnButton.onClick.AddListener(ModuleLoader.Return_To_Menu);
+
+        Module_Active = true;
+        moduleStartTime = Time.time;
+        Current_Mode = Lesson_Mode.Guided;
+
+        if (GetProgress(activeDefinition.Module_Id) < 1)
+            moduleProgress[activeDefinition.Module_Id] = 1;
+
+        activeQuestRunner.Begin();
+        return true;
+    }
+
+    private void OnQuestStepChanged(int index, int count){
+        Step_Index = index;
+        Step_Count = count;
+    }
+
+    private void OnQuestCompleted(Lesson_Result result){
+        if (result.Mode == Lesson_Mode.Guided){
+            Current_Mode = Lesson_Mode.Practice;
+            activeQuestRunner.Begin(Lesson_Mode.Practice);
+            return;
+        }
+
+        bool passed = result.Correct_Answers >= activeDefinition.Quiz_Pass_Threshold;
+
+        if (passed)
+            moduleProgress[activeDefinition.Module_Id] = 2;
+
+        DataLoader.SaveGame();
+        activeQuestRunner.Show_Results(result, passed);
+        UpdateMenuStatus();
+    }
+
     private void OnModuleUnloaded(){
         if (activeSequencer != null){
             activeSequencer.Step_Changed -= OnStepChanged;
             activeSequencer.Lesson_Completed -= OnLessonCompleted;
         }
 
+        if (activeQuestRunner != null){
+            activeQuestRunner.Step_Changed -= OnQuestStepChanged;
+            activeQuestRunner.Quest_Completed -= OnQuestCompleted;
+        }
+
+        activeQuestRunner = null;
         activeSequencer = null;
         activeDefinition = null;
         Module_Active = false;
@@ -213,10 +276,13 @@ public class Lesson_Controller : MonoBehaviour, Save_Data_Interface{
                 if (sb.Length > 0)
                     sb.Append('\n');
 
+                // Quest-driven modules have no Lesson_Steps, so no score total to show.
+                string score = total > 0 ? $" — best score {GetScore(moduleId)} / {total}" : "";
+
                 if (progress == 2)
-                    sb.Append($"{moduleId} complete — best score {GetScore(moduleId)} / {total}");
+                    sb.Append($"{moduleId} complete{score}");
                 else if (progress == 1)
-                    sb.Append($"{moduleId} started — best score {GetScore(moduleId)} / {total}");
+                    sb.Append($"{moduleId} started{score}");
                 else
                     sb.Append($"{moduleId} not started");
             }

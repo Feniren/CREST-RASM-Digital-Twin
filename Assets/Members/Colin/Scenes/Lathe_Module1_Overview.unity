@@ -2596,6 +2596,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Marker_tailstock
       objectReference: {fileID: 0}
+    - target: {fileID: 2908604632897170434, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7036953738808987681, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
       propertyPath: Marker_Id
       value: tailstock
@@ -3772,7 +3776,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2460227584166885262, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.24139014
+      value: 0.14411128
       objectReference: {fileID: 0}
     - target: {fileID: 2460227584166885262, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
       propertyPath: m_LocalScale.y
@@ -3781,6 +3785,14 @@ PrefabInstance:
     - target: {fileID: 2460227584166885262, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.11110014
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460227584166885262, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0727
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460227584166885262, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0363
       objectReference: {fileID: 0}
     - target: {fileID: 2647386884020458226, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
       propertyPath: m_Size.x
@@ -3797,6 +3809,10 @@ PrefabInstance:
     - target: {fileID: 2837475375676683198, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
       propertyPath: m_Name
       value: Marker_tool_turret
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908604632897170434, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7036953738808987681, guid: 9d82dca29e4ca454ea686b3f4d7b3184, type: 3}
       propertyPath: Marker_Id

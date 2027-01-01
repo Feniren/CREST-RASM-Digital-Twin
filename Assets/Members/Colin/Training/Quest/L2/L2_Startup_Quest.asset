@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eb98e80d12691444a91ade8c94fa3bc, type: 3}
+  m_Name: L2_Startup_Quest
+  m_EditorClassIdentifier: Assembly-CSharp::Quest_Parent
+  Name: Lathe Cell Startup
+  Description: 'Cold-start the robot arm and ProTurn 9000 lathe stations: power,
+    launch SCORBASE and CNCBase, bring each active, home and verify.'
+  QuestManager: {fileID: 8294895389305914564, guid: 47ca11c7d16156448ae93c47d8b50b8f, type: 3}
+  QuestSteps:
+  - {fileID: 11400000, guid: ee4bff90f09310847b752fc149e4234a, type: 2}
+  - {fileID: 11400000, guid: b09e531f09c3b94468f952f0194812c8, type: 2}
+  - {fileID: 11400000, guid: 1eb86af447ebead4ea40cc2a7097a29d, type: 2}
+  - {fileID: 11400000, guid: a6564acb824d78c44aeb98ef93612383, type: 2}
+  - {fileID: 11400000, guid: e667772f1ae788d4cb839c19101d20f4, type: 2}
+  - {fileID: 11400000, guid: d0fafb665b06df540b0352d578cdbdec, type: 2}
+  - {fileID: 11400000, guid: f17cb80b97c640e4ca26b95521da2a36, type: 2}
+  - {fileID: 11400000, guid: 9e446de00ae0d134397395dfe394461b, type: 2}
+  - {fileID: 11400000, guid: 6d6afb8b4188c964f924f759cba18484, type: 2}
+  - {fileID: 11400000, guid: 280f046c9a600f844bdd1729e40f0a17, type: 2}
+  - {fileID: 11400000, guid: 263452fd4e5182241bbb716ea75ed797, type: 2}
+  - {fileID: 11400000, guid: 261ccc8576b3f7440a971d08d09afa8c, type: 2}
+  - {fileID: 11400000, guid: f44f9acae5ab0d24abae45d973857a6e, type: 2}
+  - {fileID: 11400000, guid: 9e8f1d402d3571a4cbe0dd4a3ac1ac14, type: 2}
+  QuestText: {fileID: 11400000, guid: a94911147dcb7354b8c45d9ca2613309, type: 2}

@@ -34,13 +34,14 @@ public static class Training_Play_Redirect{
     }
 
     // Mirrors Lesson_Controller.OnModuleLoaded: a module scene is one with a
-    // Lesson_Sequencer in it.
+    // Lesson_Sequencer or a Quest_Startup_Runner in it.
     private static bool IsModuleScene(Scene scene){
         if (!scene.IsValid() || !scene.isLoaded)
             return false;
 
         foreach (GameObject root in scene.GetRootGameObjects())
-            if (root.GetComponentInChildren<Lesson_Sequencer>(true) != null)
+            if (root.GetComponentInChildren<Lesson_Sequencer>(true) != null
+                || root.GetComponentInChildren<Quest_Startup_Runner>(true) != null)
                 return true;
 
         return false;
