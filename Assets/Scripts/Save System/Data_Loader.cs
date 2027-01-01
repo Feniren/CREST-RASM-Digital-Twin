@@ -17,6 +17,9 @@ public class Data_Loader : MonoBehaviour{
 	public Item_Library ItemLibrary;
 
 	[SerializeField]
+	public Quest_Library QuestLibrary;
+
+	[SerializeField]
 	public Widget_Library WidgetLibrary;
 
 	[ReadOnly]

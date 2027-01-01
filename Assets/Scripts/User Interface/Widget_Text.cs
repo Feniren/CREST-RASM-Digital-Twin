@@ -17,15 +17,11 @@ public class Widget_Text : Widget_Parent{
 
 	public override void OnEnable(){
 		base.OnEnable();
-
-		Debug.Log("Widget Switcher original size " + WidgetSwitcher.GetComponent<RectTransform>().rect.size);
 	}
 
 	public override void Start(){
 		base.Start();
 
 		WidgetSwitcher.AddChild(CreateWidget(QuestName, WidgetSwitcher.transform));
-
-		Debug.Log("Widget Switcher size: " + WidgetSwitcher.GetComponent<RectTransform>().rect.size);
 	}
 }

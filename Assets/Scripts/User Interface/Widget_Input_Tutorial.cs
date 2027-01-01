@@ -50,6 +50,10 @@ public class Widget_Input_Tutorial : Widget_Parent{
 		ProgressBar.SetInteractable(false);
 	}
 
+	void OnCurrentInputCountChanged(int Value){
+		ProgressBar.Slider.value = Value;
+	}
+
 	void OnElapsedInputHoldTimeChanged(float Value){
 		Value = (float)Math.Round(Value, 2);
 
@@ -81,12 +85,24 @@ public class Widget_Input_Tutorial : Widget_Parent{
 
 				ProgressBar.SetActive(true);
 
-				ProgressBar.Slider.value = QuestStepInput.GetElapsedInputHoldTime();
-				ProgressBar.Slider.minValue = 0.0f;
-				ProgressBar.Slider.maxValue = QuestStepInput.GetRequiredInputHoldTime();
+				if (QuestStepInput.GetRequiredInputHoldTime() != 0.0f){
+					ProgressBar.Slider.minValue = 0.0f;
+					ProgressBar.Slider.maxValue = QuestStepInput.GetRequiredInputHoldTime();
+					ProgressBar.Slider.value = QuestStepInput.GetElapsedInputHoldTime();
+				}
+				else{
+					ProgressBar.Slider.minValue = 0.0f;
+					ProgressBar.Slider.maxValue = QuestStepInput.GetRequiredInputCount();
+					ProgressBar.Slider.value = QuestStepInput.GetCurrentInputCount();
+				}
 
 				if (QuestInstance.GetQuestStep() == QuestInstance.GetActiveStep()){
-					QuestStepInput.ElapsedInputHoldTimeChanged.AddListener(OnElapsedInputHoldTimeChanged);
+					if (QuestStepInput.GetRequiredInputHoldTime() != 0.0f){
+						QuestStepInput.ElapsedInputHoldTimeChanged.AddListener(OnElapsedInputHoldTimeChanged);
+					}
+					else{
+						QuestStepInput.CurrentInputCountChanged.AddListener(OnCurrentInputCountChanged);
+					}
 				}
 			}
 		}

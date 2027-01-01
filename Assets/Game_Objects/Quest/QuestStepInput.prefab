@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4885478050018304395}
-  - component: {fileID: 8898923153408524734}
+  - component: {fileID: 8107120624824418574}
   m_Layer: 0
   m_Name: QuestStepInput
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8898923153408524734
+--- !u!114 &8107120624824418574
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -44,6 +44,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0bb4a8d92715184ab78989fbb9576e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Quest_Step_Listener_Input
+  Name: Quest Step Listener Input
+  QuestStepCompleted: 0
   QuestStepComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  CurrentInputCountChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  ElapsedInputHoldTimeChanged:
     m_PersistentCalls:
       m_Calls: []
