@@ -1904,6 +1904,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Data_Loader
   FileName: training_data.json
   ItemLibrary: {fileID: 0}
+  QuestLibrary: {fileID: 11400000, guid: 76a4d9d675870f641947f96a1d1354c2, type: 2}
   WidgetLibrary: {fileID: 0}
   XRManager: {fileID: 0}
 --- !u!4 &844603403

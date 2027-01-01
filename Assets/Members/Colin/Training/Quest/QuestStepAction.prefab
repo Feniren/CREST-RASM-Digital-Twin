@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65b9edf5083cae74a9dac8b5e45ec24f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Quest_Step_Listener_Action
+  Name: Quest Step Listener Action
   QuestStepCompleted: 0
   QuestStepComplete:
     m_PersistentCalls:

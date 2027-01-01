@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cefcf62a50008045b4c404b3d771e59, type: 3}
   m_Name: L2_Step_00_arm_pc_on
   m_EditorClassIdentifier: Assembly-CSharp::Quest_Step_Action
-  QuestStepListener: {fileID: 5233795971921785341, guid: 40463116fdbd66f4d989d331ef6b58bd, type: 3}
   QuestStepText: {fileID: 0}
   Action_Id: arm_pc_on
